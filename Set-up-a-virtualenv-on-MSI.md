@@ -32,11 +32,11 @@ The overall procedure is to download and install a minimal but complete Python 2
 
     `(venv210) [~] % pip install --upgrade pip`
 
-5. Install mpi4py, scikits.bootstrap, and memory_profiler.
+5. Install mpi4py and scikits.bootstrap.
 
     `(venv210) [~] % module load impi`
 
-    `(venv210) [~] % pip install mpi4py scikits.bootstrap memory_profiler`
+    `(venv210) [~] % pip install mpi4py scikits.bootstrap`
 
 6. Deactivate the virtual environment.  Not strictly necessary unless you want to use a different Python distribution in this terminal session.
 
