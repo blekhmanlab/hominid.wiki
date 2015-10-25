@@ -26,13 +26,13 @@ The overall procedure is to download and install a minimal but complete Python 2
 
     `[~] % conda create -n venv210 anaconda`
 
-5. Activate the virtual environment and update pip.  You can activate the virtual environment with `source activate venv210`.  I prefer to specify the path to the activate script in case there are other virtual environment managers.  Once the virtual environment is activated '(venv210)' will be prepended to the command prompt.
+5. Activate the virtual environment and update pip, numpy, pandas and scipy.  You can activate the virtual environment with `source activate venv210`.  I prefer to specify the path to the activate script in case there are other virtual environment managers.  Once the virtual environment is activated '(venv210)' will be prepended to the command prompt.
 
     `[~] % source miniconda/bin/activate venv210`
 
-    `(venv210) [~] % pip install --upgrade pip`
+    `(venv210) [~] % conda update pip numpy pandas scipy`
 
-6. Install mpi4py and scikits.bootstrap.
+6. Install mpi4py and scikits.bootstrap.  These packages are not available through conda so use pip.
 
     `(venv210) [~] % module load impi`
 
@@ -49,7 +49,3 @@ The overall procedure is to download and install a minimal but complete Python 2
     `module load impi`
 
    It is not necessary to deactivate the virtual environment in a PBS job script.
-
-9. It is possible to update packages in the virtual environment using pip if the anaconda version is old.  For example
-
-    `(venv210) [~] % pip install --upgrade pandas`
