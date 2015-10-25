@@ -6,17 +6,18 @@ The overall procedure is to download and install a minimal but complete Python 2
 
 1. Log in to Mesabi and unload any previously loaded python module.  This is probably not strictly necessary.
  ```
-    [~] % module unload python/x.y.z
+ [~] % module unload python/x.y.z
  ```
 
 2. Download and install miniconda (that is a capitol 'o' not zero on the wget command line).  
  ```
-    [~] % wget http://repo.continuum.io/miniconda/Miniconda-latest-Linux-x86_64.sh -O miniconda.sh
+ [~] % wget http://repo.continuum.io/miniconda/Miniconda-latest-Linux-x86_64.sh -O miniconda.sh
 
-    [~] % chmod u+x miniconda.sh
+ [~] % chmod u+x miniconda.sh
 
-    [~] % ./miniconda.sh
+ [~] % ./miniconda.sh
  ```
+
   - You will be asked to accept the license as part of the installation process.
 
   - Accept the default installation directory unless you have good reason not to.
