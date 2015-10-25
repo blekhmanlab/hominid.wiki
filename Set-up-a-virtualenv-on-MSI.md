@@ -1,14 +1,14 @@
-## Set up a Python virtual environment on Mesabi ##
+## Set up a Python virtual environment with mpi4py on Mesabi ##
 
 These are instructions for setting up an Anaconda virtual environment on Mesabi to run lime.  This is one way to do it.  There may be better ways.
 
-The overall procedure is to download and install a minimal but complete Python 2 distribution called 'miniconda'.  Then use miniconda to create a full Anaconda virtual environment.  Once the virtual environment is in place it can be used to run lime.  This method is preferable to loading MSI Python modules because the user has more control over the package installation process.
+The overall procedure is to download and install a minimal but complete Python 2 distribution called 'miniconda'.  Then use miniconda to create a full Anaconda virtual environment.  The mpi4py package must be built using pip inside the virtual environment.  Once the virtual environment is in place it can be used to run lime.  This method is preferable to loading MSI Python modules because the user has more control over the package installation process.
 
 1. Log in to Mesabi and unload any previously loaded python module.  This is probably not strictly necessary.
 
     `[~] % module unload python/x.y.z`
 
-2. Download and install miniconda (that is a capitol 'o' not zero on the wget command line).  You will be asked to review the license as part of the installation process.  I always accept the default installation directory and I choose 'no' when the installer asks if it should modify the PATH in my .bashrc.  Adding the miniconda bin directory to the path is helpful during this setup process but it will not be necessary to use the miniconda distribution or the virtual environment in the future.
+2. Download and install miniconda (that is a capitol 'o' not zero on the wget command line).  
 
     `[~] % wget http://repo.continuum.io/miniconda/Miniconda-latest-Linux-x86_64.sh -O miniconda.sh`
 
@@ -16,7 +16,15 @@ The overall procedure is to download and install a minimal but complete Python 2
 
     `[~] % ./miniconda.sh`
 
+         - You will be asked to accept the license as part of the installation process.
+
+         - Accept the default installation directory unless you have good reason not to.
+
+         - I choose 'no' when the installer asks if it should modify the PATH in my .bashrc.  
+
     `[~] % export PATH=~/miniconda/bin:$PATH`
+
+         - Adding the miniconda bin directory to the path is helpful during this setup process but it will not be necessary to use the miniconda distribution or the virtual environment in the future.
 
 3. Update the conda package manager.
 
