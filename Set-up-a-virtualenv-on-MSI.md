@@ -25,42 +25,42 @@ The overall procedure is to download and install a minimal but complete Python 2
   - I choose 'no' when the installer asks if it should modify the PATH in my .bashrc.  
 
  ```
-    [~] % export PATH=~/miniconda/bin:$PATH
+ [~] % export PATH=~/miniconda/bin:$PATH
  ```
 
   - Adding the miniconda bin directory to the path is helpful during this setup process but it will not be necessary to use the miniconda distribution or the virtual environment in the future.
 
 3. Update the conda package manager.
  ```
-    [~] % conda update conda
+ [~] % conda update conda
  ```
 
 4. Create a new virtual environment to run lime and related scripts.  The new virtual environment will be installed in the ~/miniconda/envs directory.  I have named it 'venv210' but it could be called almost anything.
  ```
-    [~] % conda create -n venv210 anaconda
+ [~] % conda create -n venv210 anaconda
  ```
 
 5. Activate the virtual environment and update pip, numpy, pandas and scipy.  You can activate the virtual environment with `source activate venv210`.  I prefer to specify the path to the activate script in case there are other virtual environment managers.  Once the virtual environment is activated '(venv210)' will be prepended to the command prompt.
  ```
-    [~] % source miniconda/bin/activate venv210
+ [~] % source miniconda/bin/activate venv210
 
-    (venv210) [~] % conda update pip numpy pandas scipy
+ (venv210) [~] % conda update pip numpy pandas scipy
  ```
 6. Install mpi4py and scikits.bootstrap.  These packages are not available through conda so use pip.
  ```
-    (venv210) [~] % module load impi
+ (venv210) [~] % module load impi
 
-    (venv210) [~] % pip install mpi4py scikits.bootstrap
+ (venv210) [~] % pip install mpi4py scikits.bootstrap
  ```
 7. Deactivate the virtual environment.  Not strictly necessary unless you want to use a different Python distribution in this terminal session.
 
  ```
-    (venv210) [~] source deactivate
+ (venv210) [~] source deactivate
  ```
 8. Activate the virtual environment and load the impi module in a PBS job script with the following lines.
  ```
-    source miniconda/bin/activate venv210
+ source miniconda/bin/activate venv210
 
-    module load impi
+ module load impi
  ```
    It is not necessary to deactivate the virtual environment in a PBS job script.
