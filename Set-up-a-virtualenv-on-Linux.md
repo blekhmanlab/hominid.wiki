@@ -18,7 +18,7 @@ environment is in place it can be used to run the Lasso programs.
 
   ```
   $ sudo apt-get update
-  $ sudo apt-get install mpi-default-dev
+  $ sudo apt-get install mpi-default-dev openmpi-bin
   ```
 
 ### B. Create a python virtual environment (virtualenv) ###
