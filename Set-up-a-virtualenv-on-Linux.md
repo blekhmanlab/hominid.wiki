@@ -14,11 +14,12 @@ built using pip inside the virtual environment.  Once the virtual
 environment is in place it can be used to run the Lasso programs.
 
 
-### A. Install a message passing interface (MPI) ###
+### A. Install a message passing interface (MPI) and R ###
 
   ```
   $ sudo apt-get update
   $ sudo apt-get install mpi-default-dev openmpi-bin
+  $ sudo apt-get install r-base r-base-dev
   ```
 
 ### B. Create a python virtual environment (virtualenv) ###
