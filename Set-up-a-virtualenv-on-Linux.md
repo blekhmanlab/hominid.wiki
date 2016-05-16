@@ -17,6 +17,7 @@ environment is in place it can be used to run the Lasso programs.
 ### A. Install a message passing interface (MPI) ###
 
   ```
+  $ sudo apt-get update
   $ sudo apt-get install mpi-default-dev
   ```
 
