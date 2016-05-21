@@ -1,0 +1,153 @@
+## Running lime.py on your data
+
+### What does lime.py do?
+
+lime.py performs Lasso regression, looking for correlations between
+SNP alleles and microbiome abundances.  
+
+Lasso regression in lime.py is implemented by the scikit-learn library.
+The Lasso regularization parameter is tuned with the LARS algorithm
+using default parameters and five-fold cross-validation. We use the
+coefficient of determination, *R<sup>2</sup>*, from the Lasso model as
+a measure of correlation.
+
+lime.py is a multiprocess program that benefits from multiple cores and
+multiple processors by distributing SNP and taxon data across processes.
+An MPI implementation (for example OpenMPI or MPICH) and mpi4py are required
+to run lime.py.  lime.py will use as many processes as are specified on
+the mpirun command line or PBS batch script, but performance will only scale so long
+as one core is available for each process.  See the examples for a sample command-line 
+suitable for one computer and a PBS script template suitable for most clusters.
+
+With an input taxon table of 55 samples and 141 taxa/covariates,
+on a Core i5 4690k chip, it took 8.8 cpu seconds
+to run Lasso regression on one SNP (not counting the SNPs that don't
+meet the minimum minor-allele-frequency filtering threshold).
+
+### lime.py can be run either with or without permutation
+
+ * Without permutation, lime.py performs Lasso regression on your data.
+ * With permutation, lime.py permutes the sample labels.  Run with
+   permutation when you want to do permutation testing to calculate p-values.
+   - "uniform_permutation" permutes all sample labels
+   - "group_permutation" permutes sample labels from male subjects separately 
+     from female subjects (not mixing male and female subjects)
+     + Josh: What happens when there is not a "Sex" row in the taxon table?
+
+Note that different runs of lime.py will give you slightly different
+results because of the reshufflings and permutations.
+
+### Preprocessing input data
+
+lime.py *does not* preprocess nor filter the input OTU/taxon table.
+
+lime.py *does* filter the input SNPs and omits SNPs whose:
+ * minor allele frequency is less than 0.2
+ * Josh: does lime.py do any other filtering?
+
+### Input file formats
+
+To see sample input files in the correct formats, see
+FINISH: link to the two input files in the example/ directory.
+
+ * OTU/taxon table format:
+   - columns = samples
+   - rows = OTUs/taxa/covariates
+   - data values = relative abundances
+
+ * SNP modified VCF file format: Similar to a vcf format
+   except:
+   - Delete all the meta-information lines, the ones that start with "##".
+   - Keep the one header line, the line that starts
+     with "CHROM  POS  ID  REF  ALT", but delete the leading "#".
+   - The entries in the "CHROM" column begin with "chr", e.g., "chr7".  
+     (Josh: is this necessary?)
+   - Add an extra "GENE" column after the "ALT" column.  If your SNPs
+     are annotated with genes, this would be the column in which
+     to put the gene
+     annotation. If not, use dummy gene IDs in the GENE column 
+     (e.g., dummy1, dummy2, dummy3, ...).
+   - The SNP alleles are encoded as 0, 1, 2, or NA:
+     + 0/0 --> 0
+     + 0/1 --> 1
+     + 1/1 --> 2
+     + ./. --> NA
+     + 0/. --> NA
+   - Columns that lime.py does not use are printed to the output.
+     Adding SNP annotation
+     columns to the input modified vcf file is a good way
+     to carry along the SNP annotation throughout the entire analysis, rather
+     than annotating the SNPs at the end of the analysis.
+
+ * Sample IDs need to match between the OTU/taxon table and the SNP
+   modified vcf file.
+   - Josh: I remember you'd told me that this doesn't matter.  But when
+     I ran, lime.py would cough up an error when there was a mismatch.
+     Or maybe the error happened when there were extra samples
+     in the OTU table.
+
+### lime.py command-line arguments
+
+The command-line arguments are all required and are expected in this
+order:
+
+1. OTU or taxon table
+2. SNP data, in modified vcf format (see "*Input file formats*" section, 
+   above, for details)
+3. output file name
+4. transformation of the input abundance data.  In our work, we used 
+   "arcsinsqrt" for arcsin sqrt transformation on our relative
+   abundance values.
+5. number of SNPs to test.  To analyze all input SNPs, set this value to 
+   -1.
+6. number of times to shuffle the sample into test (20% of samples) and 
+   training (80%) sets.  We used "100".
+7. whether or how to perform a permutation on the sample IDs.  (See
+   above section "*lime.py can be run either with or without permutation*"
+   for more details.)
+
+To see a sample lime.py command, see FINISH: link to
+test_scripts/test_lime.sh.
+
+### Output file format
+
+lime.py takes the input modified vcf file and merely adds its
+results as extra columns on the left of the output table (all the
+columns to the left of "CHROM").
+Columns in the input modified vcf file that are not used by
+lime.py carry along to the output.  Adding SNP annotation
+columns to the input modified vcf file is a good way
+to carry along the SNP annotation throughout the entire analysis, rather
+than annotating the SNPs at the end.
+
+The output columns of interest include:
+ * "rsq_median": *R<sup>2</sup>* (median value from 100 shufflings 
+    of the samples).  
+    - Note that *R<sup>2</sup>* can be negative because 
+      the training data was used to fit
+      the model and the *R<sup>2</sup>* value is calculated on the test data.  
+      (You can't get a negative *R<sup>2</sup>* if you use the same data 
+      to both fit the model and calculate *R<sup>2</sup>*.)
+ * "rsq_pibsp_median_95ci_lo" and "rsq_pibsp_median_95ci_hi": 95th percentile
+   confidence interval for *R<sup>2</sup>*.
+
+If output columns 7 to 21 (starting with column "rsq_mean" and ending with 
+"cv_kurtosis") are all "NA" for a given SNP,
+then that SNP didn't meet the minimum 
+minor-allele-frequency threshold and lime.py did not process it.
+(Josh: is that correct?  Is that the reason why the SNP wasn't processed?)
+These SNPs will need to be filtered out before running stability_selection.py.
+
+There will be many lines (including some warnings) printed 
+to stderr, showing the progress of lime.py.
+
+### Including other covariates in the regression
+
+You can include other features as additional covariates by adding
+the covariate as another row to the OTU/taxon table.
+
+For binary categorical covariates like sex, set the data values to 0 and 1.
+
+If you include a continous variable (e.g., age, BMI), be aware
+that the data values will be transformed in the same way that
+the taxon abundances are (e.g., by arcsin sqrt tranformation).
