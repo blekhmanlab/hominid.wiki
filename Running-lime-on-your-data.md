@@ -6,17 +6,17 @@ lime.py performs Lasso regression, looking for correlations between
 SNP alleles and microbiome abundances.  
 
 Lasso regression in lime.py is implemented by the scikit-learn library.
-The Lasso regularization parameter is tuned with the LARS algorithm
+The Lasso regularization parameter is tuned by the LARS algorithm
 using default parameters and five-fold cross-validation. We use the
 coefficient of determination, *R<sup>2</sup>*, from the Lasso model as
 a measure of correlation.
 
-lime.py is a multiprocess program that benefits from multiple cores and
-multiple processors by distributing SNP and taxon data across processes.
-An MPI implementation (for example OpenMPI or MPICH) and mpi4py are required
-to run lime.py.  lime.py will use as many processes as are specified on
-the mpirun command line or PBS batch script, but performance will only scale so long
-as one core is available for each process.  See the examples for a sample command-line 
+lime.py is a MPI program that can run on a single core or scale to multiple
+cores for better performance.  An MPI implementation (for example OpenMPI 
+or MPICH) are required to run lime.py even on a single core.  lime.py will
+use as many processes as are specified on the mpirun command line or PBS
+batch script, but performance will only scale so long as one core is available
+for each process.  See the examples for a sample command-line 
 suitable for one computer and a PBS script template suitable for most clusters.
 
 With an input taxon table of 55 samples and 141 taxa/covariates,
