@@ -32,7 +32,6 @@ meet the minimum minor-allele-frequency filtering threshold).
    - "uniform_permutation" permutes all sample labels
    - "group_permutation" permutes sample labels from male subjects separately 
      from female subjects (not mixing male and female subjects)
-     + Josh: What happens when there is not a "Sex" row in the taxon table?
      + note: If this option is selected there must be a column 'Sex' included in the taxon table
        with different numeric labels for male and female subjects.  Otherwise the program will
        abort.
@@ -52,6 +51,9 @@ lime.py *does* filter the input SNPs and omits SNPs having:
 ### Input file formats
 
 To see sample input files in the correct formats, see
+[example SNP input](https://github.com/jklynch/lime/blob/master/example/lime_example_snp_input.vcf)
+and
+[example taxon table input](https://github.com/jklynch/lime/blob/master/example/lime_example_taxon_table_input.txt).
 FINISH: link to the two input files in the example/ directory.
 
  * OTU/taxon table format:
@@ -77,7 +79,7 @@ FINISH: link to the two input files in the example/ directory.
      + 1/1 --> 2
      + ./. --> NA
      + 0/. --> NA
-   - Columns that lime.py does not use are printed to the output.
+   - Columns from the SNP input file that lime.py does not use are retained in the output file.
      Adding SNP annotation
      columns to the input modified vcf file is a good way
      to carry along the SNP annotation throughout the entire analysis, rather
@@ -89,19 +91,28 @@ FINISH: link to the two input files in the example/ directory.
      I ran, lime.py would cough up an error when there was a mismatch.
      Or maybe the error happened when there were extra samples
      in the OTU table.
+   - Karen: You are right.  In all cases lime.py uses column name rather
+     than column position to identify columns.  This means, for example,
+     that allele data and taxon abundance data are aligned by the sample
+     IDs used for column names in the input files.  This also means column
+     order is not important, but that's no excuse for mixing up the columns
+     just because we can.
 
 ### lime.py command-line arguments
 
 The command-line arguments are all required and are expected in this
 order:
 
-1. OTU or taxon table
-2. SNP data, in modified vcf format (see "*Input file formats*" section, 
+1. path to OTU or taxon table file
+2. path to SNP data file, in modified vcf format (see "*Input file formats*" section, 
    above, for details)
-3. output file name
+3. path to output file
 4. transformation of the input abundance data.  In our work, we used 
    "arcsinsqrt" for arcsin sqrt transformation on our relative
-   abundance values.
+   abundance values.  Supported values are:
+   + no_transform
+   + arcsinsqrt
+   + normalize
 5. number of SNPs to test.  To analyze all input SNPs, set this value to 
    -1.
 6. number of times to shuffle the sample into test (20% of samples) and 
@@ -109,6 +120,10 @@ order:
 7. whether or how to perform a permutation on the sample IDs.  (See
    above section "*lime.py can be run either with or without permutation*"
    for more details.)
+   Supported values are:
+   + no_permutation
+   + uniform_permutation
+   + group_permutation
 
 To see a sample lime.py command, see FINISH: link to
 test_scripts/test_lime.sh.
