@@ -33,6 +33,9 @@ meet the minimum minor-allele-frequency filtering threshold).
    - "group_permutation" permutes sample labels from male subjects separately 
      from female subjects (not mixing male and female subjects)
      + Josh: What happens when there is not a "Sex" row in the taxon table?
+     + note: If this option is selected there must be a column 'Sex' included in the taxon table
+       with different numeric labels for male and female subjects.  Otherwise the program will
+       abort.
 
 Note that different runs of lime.py will give you slightly different
 results because of the reshufflings and permutations.
@@ -41,9 +44,10 @@ results because of the reshufflings and permutations.
 
 lime.py *does not* preprocess nor filter the input OTU/taxon table.
 
-lime.py *does* filter the input SNPs and omits SNPs whose:
+lime.py *does* filter the input SNPs and omits SNPs having:
+ * a total sample count less than 50
+ * total sample count per genotype less than or equal to 5
  * minor allele frequency is less than 0.2
- * Josh: does lime.py do any other filtering?
 
 ### Input file formats
 
