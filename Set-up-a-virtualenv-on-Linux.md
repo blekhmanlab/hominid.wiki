@@ -8,20 +8,18 @@ The instructions, below, are for a computer with x86\_64 architecture
 running Ubuntu and were tested on Ubuntu 14.04.4 LTS. 
 
 The overall procedure is to download and install a minimal but complete 
-Python 2 distribution called miniconda.  Then use miniconda to 
+Python 3 distribution called miniconda3.  Then use miniconda3 to 
 create a full Anaconda virtual environment.  The mpi4py package must be 
 built using pip inside the virtual environment.  Once the virtual 
 environment is in place it can be used to run the Lasso programs.
 
 
-### A. Install a message passing interface (MPI) and R ###
+### A. Install a message passing interface (MPI) ###
 
   ```
   $ sudo apt-get update
   $ sudo apt-get install mpi-default-dev openmpi-bin
-  $ sudo apt-get install r-base r-base-dev
   ```
-
 ### B. Create a python virtual environment (virtualenv) ###
 
 1. Download and install miniconda. 
@@ -107,3 +105,22 @@ environment is in place it can be used to run the Lasso programs.
    source ~/miniconda2/bin/activate venv_lime
 
    ```
+### Optional: install R 3.2+ and rpy2 ###
+
+R and rpy2 are required only to use the plotting script.  A recent version of R (3.2+)
+will be necessary to install rpy2.  A good way to install the latest version of R on
+Ubuntu (and other Debian-based distributions) is to add the CRAN repository to
+/etc/apt/sources.list.  Then the latest release of R can be installed with apt-get.
+The following commands will add the CRAN repository and install R and rpy2.
+
+The commands can be executed while a Python virtual environment is active.  It is only
+important that the virtual environment be active in the last line.
+
+  ```
+  $ sudo sh -c 'echo "deb http://cran.rstudio.com/bin/linux/ubuntu trusty/" >> /etc/apt/sources.list'
+  $ gpg --keyserver keyserver.ubuntu.com --recv-key E084DAB9
+  $ gpg -a --export E084DAB9 | sudo apt-key add -
+  $ sudo apt-get install r-base r-base-dev
+  $ sudo pip install rpy2
+  ```
+
