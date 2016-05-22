@@ -103,21 +103,42 @@ FINISH: link to the two input files in the example/ directory.
 The command-line arguments are all required and are expected in this
 order:
 
-1. path to OTU or taxon table file
-2. path to SNP data file, in modified vcf format (see "*Input file formats*" section, 
-   above, for details)
-3. path to output file
-4. transformation of the input abundance data.  In our work, we used 
-   "arcsinsqrt" for arcsin sqrt transformation on our relative
-   abundance values.  Supported values are:
-   + no_transform
-   + arcsinsqrt
-   + normalize
-5. number of SNPs to test.  To analyze all input SNPs, set this value to 
-   -1.
-6. number of times to shuffle the sample into test (20% of samples) and 
-   training (80%) sets.  We used "100".
-7. whether or how to perform a permutation on the sample IDs.  (See
++ **input file path**
+     
+    path to OTU or taxon table file
+
++ **path to SNP data file**
+   
+   in modified vcf format (see "*Input file formats*" section,  above, for details)
+
++ **path to output file**
+
+  this file will be overwritten if it exists
+
++ **transformation of the input abundance data**
+
+  Supported values are:
+    + no_transform
+    + arcsinsqrt
+    + normalize
+
+  In our work, we used "arcsinsqrt" for arcsin sqrt transformation on our relative
+  abundance values.
+
++ **number of SNPs to test**
+
+  To analyze all input SNPs, set this value to -1.
+
++ **number train/test cycles per SNP**
+
+   This is the number of times to shuffle the sample into test (20% of samples) and 
+   training (80%) sets.  We used "100".  The average and median *R<sup>2</sup>*
+   values and associated bootstrap confidence intervals reported in 
+   the output file are calculated from these train/test splits.
+
++  **permutation method**
+
+   whether or how to perform a permutation on the sample IDs.  (See
    above section "*lime.py can be run either with or without permutation*"
    for more details.)
    Supported values are:
@@ -125,8 +146,7 @@ order:
    + uniform_permutation
    + group_permutation
 
-To see a sample lime.py command, see FINISH: link to
-test_scripts/test_lime.sh.
+For a sample lime.py command, see [the test script](https://github.com/jklynch/lime/blob/master/lime/test_lime.sh).
 
 ### Output file format
 
