@@ -13,7 +13,7 @@ a measure of correlation.
 
 lime.py is a MPI program that can run on a single core or scale to multiple
 cores for better performance.  An MPI implementation (for example OpenMPI 
-or MPICH) are required to run lime.py even on a single core.  lime.py will
+or MPICH) is required to run lime.py even on a single core.  lime.py will
 use as many processes as are specified on the mpirun command line or PBS
 batch script, but performance will only scale so long as one core is available
 for each process.  See the examples for a sample command-line 
