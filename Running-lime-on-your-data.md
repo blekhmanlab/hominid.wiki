@@ -98,7 +98,7 @@ FINISH: link to the two input files in the example/ directory.
      order is not important, but that's no excuse for mixing up the columns
      just because we can.
 
-### lime.py command-line arguments
+### Command-line arguments
 
 The command-line arguments are all required and are expected in this
 order:
