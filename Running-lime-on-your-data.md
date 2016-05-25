@@ -21,8 +21,9 @@ suitable for one computer and a PBS script template suitable for most clusters.
 
 With an input taxon table of 55 samples and 141 taxa/covariates,
 on a Core i5 4690k chip, it took 8.8 cpu seconds
-to run Lasso regression on one SNP (not counting the SNPs that don't
-meet the minimum minor-allele-frequency filtering threshold).
+to run Lasso regression on one SNP (not counting the SNPs that were
+not analyzed by the lime.py program because they didn't meet
+the filtering thresholds (see the "Preprocessing input data" section, below).
 
 ### lime.py can be run either with or without permutation
 
@@ -31,10 +32,10 @@ meet the minimum minor-allele-frequency filtering threshold).
    permutation when you want to do permutation testing to calculate p-values.
    - "uniform_permutation" permutes all sample labels
    - "group_permutation" permutes sample labels from male subjects separately 
-     from female subjects (not mixing male and female subjects)
-     + note: If this option is selected there must be a column 'Sex' included in the taxon table
-       with different numeric labels for male and female subjects.  Otherwise the program will
-       abort.
+     from female subjects (not mixing male and female subjects).  
+     If this option is selected, there must be a column 'Sex' included in 
+     the taxon table with different numeric data values (e.g., 0 and 1) 
+     for male and female subjects.  Otherwise the program will abort.
 
 Note that different runs of lime.py will give you slightly different
 results because of the reshufflings and permutations.
@@ -171,10 +172,10 @@ The output columns of interest include:
 
 If output columns 7 to 21 (starting with column "rsq_mean" and ending with 
 "cv_kurtosis") are all "NA" for a given SNP,
-then that SNP didn't meet the minimum 
-minor-allele-frequency threshold and lime.py did not process it.
-(Josh: is that correct?  Is that the reason why the SNP wasn't processed?)
-These SNPs will need to be filtered out before running stability_selection.py.
+then that SNP didn't meet the SNP preprocessing
+thresholds and lime.py did not process it.
+These SNPs will need to be filtered out before running the
+next step in the pipeline, stability_selection.py.
 
 There will be many lines (including some warnings) printed 
 to stderr, showing the progress of lime.py.
