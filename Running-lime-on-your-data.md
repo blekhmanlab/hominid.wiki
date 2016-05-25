@@ -51,10 +51,9 @@ lime.py *does* filter the input SNPs and omits SNPs having:
 ### Input file formats
 
 To see sample input files in the correct formats, see
-[example SNP input](https://github.com/jklynch/lime/blob/master/example/lime_example_snp_input.vcf)
+[example SNP input](https://github.com/jklynch/lime/blob/master/example/data/lime_example_snp_input.vcf)
 and
-[example taxon table input](https://github.com/jklynch/lime/blob/master/example/lime_example_taxon_table_input.txt).
-FINISH: link to the two input files in the example/ directory.
+[example taxon table input](https://github.com/jklynch/lime/blob/master/example/data/lime_example_taxon_table_input.txt).
 
  * OTU/taxon table format:
    - columns = samples
@@ -146,7 +145,7 @@ order:
    + uniform_permutation
    + group_permutation
 
-For a sample lime.py command, see [the test script](https://github.com/jklynch/lime/blob/master/lime/test_lime.sh).
+For a sample lime.py command, see [the test script](https://github.com/jklynch/lime/blob/master/example/scripts/test_lime.sh).
 
 ### Output file format
 
