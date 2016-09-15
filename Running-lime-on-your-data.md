@@ -1,19 +1,19 @@
-## Running lime.py on your data
+## Running hominid.py on your data
 
-### What does lime.py do?
+### What does hominid.py do?
 
-lime.py performs Lasso regression, looking for correlations between
+hominid.py performs Lasso regression, looking for correlations between
 SNP alleles and microbiome abundances.  
 
-Lasso regression in lime.py is implemented by the scikit-learn library.
+Lasso regression in hominid.py is implemented by the scikit-learn library.
 The Lasso regularization parameter is tuned by the LARS algorithm
 using default parameters and five-fold cross-validation. We use the
 coefficient of determination, *R<sup>2</sup>*, from the Lasso model as
 a measure of correlation.
 
-lime.py is a MPI program that can run on a single core or scale to multiple
+hominid.py is a MPI program that can run on a single core or scale to multiple
 cores for better performance.  An MPI implementation (for example OpenMPI 
-or MPICH) is required to run lime.py even on a single core.  lime.py will
+or MPICH) is required to run hominid.py even on a single core.  hominid.py will
 use as many processes as are specified on the mpirun command line or PBS
 batch script, but performance will only scale so long as one core is available
 for each process.  See the examples for a sample command-line 
@@ -22,13 +22,13 @@ suitable for one computer and a PBS script template suitable for most clusters.
 With an input taxon table of 55 samples and 141 taxa/covariates,
 on a Core i5 4690k chip, it took 8.8 cpu seconds
 to run Lasso regression on one SNP (not counting the SNPs that were
-not analyzed by the lime.py program because they didn't meet
+not analyzed by the hominid.py program because they didn't meet
 the filtering thresholds (see the "Preprocessing input data" section, below).
 
-### lime.py can be run either with or without permutation
+### hominid.py can be run either with or without permutation
 
- * Without permutation, lime.py performs Lasso regression on your data.
- * With permutation, lime.py permutes the sample labels.  Run with
+ * Without permutation, hominid.py performs Lasso regression on your data.
+ * With permutation, hominid.py permutes the sample labels.  Run with
    permutation when you want to do permutation testing to calculate p-values.
    - "uniform_permutation" permutes all sample labels
    - "group_permutation" permutes sample labels from male subjects separately 
@@ -37,14 +37,14 @@ the filtering thresholds (see the "Preprocessing input data" section, below).
      the taxon table with different numeric data values (e.g., 0 and 1) 
      for male and female subjects.  Otherwise the program will abort.
 
-Note that different runs of lime.py will give you slightly different
+Note that different runs of hominid.py will give you slightly different
 results because of the reshufflings and permutations.
 
 ### Preprocessing input data
 
-lime.py *does not* preprocess nor filter the input OTU/taxon table.
+hominid.py *does not* preprocess nor filter the input OTU/taxon table.
 
-lime.py *does* filter the input SNPs and omits SNPs having:
+hominid.py *does* filter the input SNPs and omits SNPs having:
  * a total sample count less than 50
  * total sample count per genotype less than or equal to 5
  * minor allele frequency is less than 0.2
@@ -52,9 +52,9 @@ lime.py *does* filter the input SNPs and omits SNPs having:
 ### Input file formats
 
 To see sample input files in the correct formats, see
-[example SNP input](https://github.com/jklynch/lime/blob/master/example/data/lime_example_snp_input.vcf)
+[example SNP input](https://github.com/blekhmanlab/hominid/blob/master/example/data/hominid_example_snp_input.vcf)
 and
-[example taxon table input](https://github.com/jklynch/lime/blob/master/example/data/lime_example_taxon_table_input.txt).
+[example taxon table input](https://github.com/blekhmanlab/hominid/blob/master/example/data/hominid_example_taxon_table_input.txt).
 
  * OTU/taxon table format:
    - columns = samples
@@ -79,7 +79,7 @@ and
      + 1/1 --> 2
      + ./. --> NA
      + 0/. --> NA
-   - Columns from the SNP input file that lime.py does not use are retained in the output file.
+   - Columns from the SNP input file that hominid.py does not use are retained in the output file.
      Adding SNP annotation
      columns to the input modified vcf file is a good way
      to carry along the SNP annotation throughout the entire analysis, rather
@@ -88,10 +88,10 @@ and
  * Sample IDs need to match between the OTU/taxon table and the SNP
    modified vcf file.
    - Josh: I remember you'd told me that this doesn't matter.  But when
-     I ran, lime.py would cough up an error when there was a mismatch.
+     I ran, hominid.py would cough up an error when there was a mismatch.
      Or maybe the error happened when there were extra samples
      in the OTU table.
-   - Karen: You are right.  In all cases lime.py uses column name rather
+   - Karen: You are right.  In all cases hominid.py uses column name rather
      than column position to identify columns.  This means, for example,
      that allele data and taxon abundance data are aligned by the sample
      IDs used for column names in the input files.  This also means column
@@ -139,22 +139,22 @@ order:
 +  **permutation method**
 
    whether or how to perform a permutation on the sample IDs.  (See
-   above section "*lime.py can be run either with or without permutation*"
+   above section "*hominid.py can be run either with or without permutation*"
    for more details.)
    Supported values are:
    + no_permutation
    + uniform_permutation
    + group_permutation
 
-For a sample lime.py command, see [the test script](https://github.com/jklynch/lime/blob/master/example/scripts/test_lime.sh).
+For a sample hominid.py command, see [the test script](https://github.com/blekhmanlab/hominid/blob/master/example/scripts/test_hominid.sh).
 
 ### Output file format
 
-lime.py takes the input modified vcf file and merely adds its
+hominid.py takes the input modified vcf file and merely adds its
 results as extra columns on the left of the output table (all the
 columns to the left of "CHROM").
 Columns in the input modified vcf file that are not used by
-lime.py carry along to the output.  Adding SNP annotation
+hominid.py carry along to the output.  Adding SNP annotation
 columns to the input modified vcf file is a good way
 to carry along the SNP annotation throughout the entire analysis, rather
 than annotating the SNPs at the end.
@@ -173,12 +173,12 @@ The output columns of interest include:
 If output columns 7 to 21 (starting with column "rsq_mean" and ending with 
 "cv_kurtosis") are all "NA" for a given SNP,
 then that SNP didn't meet the SNP preprocessing
-thresholds and lime.py did not process it.
+thresholds and hominid.py did not process it.
 These SNPs will need to be filtered out before running the
 next step in the pipeline, stability_selection.py.
 
 There will be many lines (including some warnings) printed 
-to stderr, showing the progress of lime.py.
+to stderr, showing the progress of hominid.py.
 
 ### Including other covariates in the regression
 

@@ -4,7 +4,7 @@ Here are the steps in the Lasso regression analysis pipeline:
 
 1. Perform Lasso regression, regressing microbial abundances versus host SNP
    alleles.  
-   * Software: `lime.py`, run with `no_permutation`.
+   * Software: `hominid.py`, run with `no_permutation`.
    * Input files:
      - OTU or taxon table
      - host SNPs in a modified vcf format
@@ -14,7 +14,7 @@ Here are the steps in the Lasso regression analysis pipeline:
 2. Evaluate the significance of *R<sup>2</sup>* and calculate
    p-values via permutation
    testing: Run the Lasso regression with permuted sample IDs.
-   * Software: `lime.py`, run with `uniform_permutation` or `group_permutation`.
+   * Software: `hominid.py`, run with `uniform_permutation` or `group_permutation`.
 
 3. For SNPs with significant correlation with microbial abundances,
    determine the associated taxa (or other covariates) via stability

@@ -1,3 +1,3 @@
-Welcome to the lime wiki!
+Welcome to the hominid wiki!
 
 [[Set up a virtualenv on MSI]]

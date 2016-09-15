@@ -62,47 +62,47 @@ environment is in place it can be used to run the Lasso programs.
    $ export PATH=~/miniconda2/bin:$PATH
    ``` 
 
-3. Create a new virtual environment to run `lime.py`, 
+3. Create a new virtual environment to run `hominid.py`, 
    `stability_selection.py`, and `sort_results.py`. The 
    new virtual environment will be installed in the `~/miniconda2/envs`
    directory. I have named the virtual environment 
-   `venv_lime` but it could be called almost anything.
+   `venv_hominid` but it could be called almost anything.
 
    ```
-   $ conda create -n venv_lime anaconda
+   $ conda create -n venv_hominid anaconda
    ```
 
 4. Activate the virtual environment and update pip, numpy, pandas and 
    scipy. You can activate the virtual environment with `source activate 
-   venv_lime`. I prefer to specify the full path in case 
+   venv_hominid`. I prefer to specify the full path in case 
    there are other virtual environment managers. Once the virtual 
-   environment is activated `(venv_lime)` will be prepended to the command
+   environment is activated `(venv_hominid)` will be prepended to the command
    prompt.
 
    ```
-   $ source ~/miniconda2/bin/activate venv_lime
-   (venv_lime)$ conda update pip numpy pandas scipy
+   $ source ~/miniconda2/bin/activate venv_hominid
+   (venv_hominid)$ conda update pip numpy pandas scipy
    ```
 
 5. Install mpi4py and scikits.bootstrap. These packages are not available 
    through conda, so use pip.
 
    ```
-   (venv_lime)$ pip install mpi4py scikits.bootstrap
+   (venv_hominid)$ pip install mpi4py scikits.bootstrap
    ```
 
 6. Deactivate the virtual environment. Not strictly necessary unless 
    you want to use a different Python distribution in this terminal session.
 
    ```
-   (venv_lime)$ source deactivate
+   (venv_hominid)$ source deactivate
    ```
 
 7. Activate the virtual environment before running any of the Lasso 
-   software (`lime.py`, `stability_selection.py`, or `sort_results.py`):
+   software (`hominid.py`, `stability_selection.py`, or `sort_results.py`):
 
    ```
-   source ~/miniconda2/bin/activate venv_lime
+   source ~/miniconda2/bin/activate venv_hominid
 
    ```
 ### Optional: install R 3.2+ and rpy2 ###

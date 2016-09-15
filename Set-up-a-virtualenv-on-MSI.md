@@ -1,8 +1,8 @@
 ## Set up a Python virtual environment with mpi4py on Mesabi ##
 
-These are instructions for setting up an Anaconda virtual environment on Mesabi to run lime.  This is one way to do it.  There may be better ways.
+These are instructions for setting up an Anaconda virtual environment on Mesabi to run hominid.  This is one way to do it.  There may be better ways.
 
-The overall procedure is to download and install a minimal but complete Python 2 distribution called 'miniconda'.  Then use miniconda to create a full Anaconda virtual environment.  The mpi4py package must be built using pip inside the virtual environment.  Once the virtual environment is in place it can be used to run lime.  This method is preferable to loading MSI Python modules because the user has more control over the package installation process.
+The overall procedure is to download and install a minimal but complete Python 2 distribution called 'miniconda'.  Then use miniconda to create a full Anaconda virtual environment.  The mpi4py package must be built using pip inside the virtual environment.  Once the virtual environment is in place it can be used to run hominid.  This method is preferable to loading MSI Python modules because the user has more control over the package installation process.
 
 1. Log in to Mesabi and unload any previously loaded python module.  This is probably not strictly necessary.
  ```
@@ -35,7 +35,7 @@ The overall procedure is to download and install a minimal but complete Python 2
  [~] % conda update conda
  ```
 
-4. Create a new virtual environment to run lime and related scripts.  The new virtual environment will be installed in the ~/miniconda/envs directory.  I have named it 'venv210' but it could be called almost anything.
+4. Create a new virtual environment to run hominid and related scripts.  The new virtual environment will be installed in the ~/miniconda/envs directory.  I have named it 'venv210' but it could be called almost anything.
  ```
  [~] % conda create -n venv210 anaconda
  ```
