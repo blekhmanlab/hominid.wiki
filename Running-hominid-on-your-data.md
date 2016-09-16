@@ -52,7 +52,7 @@ hominid.py *does* filter the input SNPs and omits SNPs having:
 ### Input file formats
 
 To see sample input files in the correct formats, see
-[example SNP input](https://github.com/blekhmanlab/hominid/blob/master/example/data/hominid_example_snp_input.vcf)
+[example SNP input](https://github.com/blekhmanlab/hominid/blob/master/example/data/hominid_example_snp_input.rvcf)
 and
 [example taxon table input](https://github.com/blekhmanlab/hominid/blob/master/example/data/hominid_example_taxon_table_input.txt).
 
