@@ -16,8 +16,10 @@ cores for better performance.  An MPI implementation (for example OpenMPI
 or MPICH) is required to run hominid.py even on a single core.  hominid.py will
 use as many processes as are specified on the mpirun command line or PBS
 batch script, but performance will only scale so long as one core is available
-for each process.  See the examples for a sample command-line 
-suitable for one computer and a PBS script template suitable for most clusters.
+for each process.  See the examples for 
+  a [sample command-line](https://github.com/blekhmanlab/hominid/blob/master/example/scripts/test_hominid.sh) 
+suitable for one computer and a 
+[PBS script template](https://github.com/blekhmanlab/hominid/blob/master/example/scripts/test_hominid.pbs) suitable for most clusters.
 
 With an input taxon table of 55 samples and 141 taxa/covariates,
 on a Core i5 4690k chip, it took 8.8 cpu seconds
