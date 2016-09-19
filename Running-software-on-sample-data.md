@@ -22,6 +22,12 @@ where the input files are already in the correct format.
 2. Set up the Python virtual environment.  Instructions are 
    [here](https://github.com/blekhmanlab/hominid/wiki/Set-up-a-virtualenv-on-Linux).
 
+ * Start the virtual environment:
+
+   ```
+   source ~/miniconda2/bin/activate venv_hominid
+   ```
+
 3. Run Lasso regression on the sample data:
 
    Change directory to the `example/scripts` directory and run `test_hominid.sh`.
@@ -41,7 +47,7 @@ where the input files are already in the correct format.
 4. Run Lasso regression on the sample data, with permuted sample IDs:
 
    ```
-   ./test_hominid.permute.sh
+   ./test_hominid_permute.sh
    ```
 
  * Output is written to `hominid-master/example/hominid_example_output_permute.rvcf`.

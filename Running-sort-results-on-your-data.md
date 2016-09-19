@@ -9,7 +9,7 @@ are associated with those SNPs.
 
 To make graphing of those associated taxa's abundances easier
 (e.g., to make a boxplot of the transformed abundances
-for the three different SNP alleles, e.g., figure 1c from the Hominid paper)
+for the three different SNP alleles, like figure 1c from the Hominid paper)
 use sort_results.py to pull out the (transformed) abundances
 of those taxa.
 

@@ -67,7 +67,6 @@ and
    - Keep the one header line, the line that starts
      with "CHROM  POS  ID  REF  ALT", but delete the leading "#".
    - The entries in the "CHROM" column begin with "chr", e.g., "chr7".  
-     (Josh: is this necessary?)
    - Add an extra "GENE" column after the "ALT" column.  If your SNPs
      are annotated with genes, this would be the column in which
      to put the gene
@@ -87,16 +86,6 @@ and
 
  * Sample IDs need to match between the OTU/taxon table and the SNP
    modified vcf file.
-   - Josh: I remember you'd told me that this doesn't matter.  But when
-     I ran, hominid.py would cough up an error when there was a mismatch.
-     Or maybe the error happened when there were extra samples
-     in the OTU table.
-   - Karen: You are right.  In all cases hominid.py uses column name rather
-     than column position to identify columns.  This means, for example,
-     that allele data and taxon abundance data are aligned by the sample
-     IDs used for column names in the input files.  This also means column
-     order is not important, but that's no excuse for mixing up the columns
-     just because we can.
 
 ### Command-line arguments
 

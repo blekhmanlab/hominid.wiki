@@ -5,7 +5,7 @@ the suite of programs that perform Lasso regression between host SNPs and the
 microbiome.  This is one way to do it; there may be better ways.
 
 The instructions, below, are for a computer with x86\_64 architecture
-running Ubuntu and were tested on Ubuntu 14.04.4 LTS. 
+running Ubuntu and were tested on Ubuntu 14.04.4 LTS and 16.04.1 LTS. 
 
 The overall procedure is to download and install a minimal but complete 
 Python 3 distribution called miniconda3.  Then use miniconda3 to 
