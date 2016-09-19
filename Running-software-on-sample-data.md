@@ -22,7 +22,7 @@ where the input files are already in the correct format.
 2. Set up the Python virtual environment.  Instructions are 
    [here](https://github.com/blekhmanlab/hominid/wiki/Set-up-a-virtualenv-on-Linux).
 
- * Start the virtual environment:
+   Start the virtual environment:
 
    ```
    source ~/miniconda2/bin/activate venv_hominid

@@ -8,7 +8,7 @@ The instructions, below, are for a computer with x86\_64 architecture
 running Ubuntu and were tested on Ubuntu 14.04.4 LTS and 16.04.1 LTS. 
 
 The overall procedure is to download and install a minimal but complete 
-Python 3 distribution called miniconda3.  Then use miniconda3 to 
+Python 3 distribution called miniconda2.  Then use miniconda2 to 
 create a full Anaconda virtual environment.  The mpi4py package must be 
 built using pip inside the virtual environment.  Once the virtual 
 environment is in place it can be used to run the Lasso programs.
