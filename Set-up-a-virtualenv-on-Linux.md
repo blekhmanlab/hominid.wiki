@@ -1,8 +1,9 @@
 ## Set up a Python virtual environment on a Linux computer ##
 
 Here are instructions on how to set up a Python virtual environment to run 
-the suite of programs that perform Lasso regression between host SNPs and the 
-microbiome.  This is one way to do it; there may be better ways.
+Hominid, and the programs that perform Lasso regression between host genetic
+variation and 
+microbiome composiion.  This is one way to do it; there may be better ways.
 
 The instructions, below, are for a computer with x86\_64 architecture
 running Ubuntu and were tested on Ubuntu 14.04.4 LTS and 16.04.1 LTS. 

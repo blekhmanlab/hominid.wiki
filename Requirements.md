@@ -1,5 +1,5 @@
 # Required Python packages
-hominid is a Python 2.7/3.5 MPI program, intended to run on a cluster, but it will run anywhere with a working MPI implementation and mpi4py installed.
+Hominid is a Python 2.7/3.5 MPI program, intended to run on a cluster, but it will run anywhere with a working MPI implementation and mpi4py installed.
 
 These packages are needed:
 

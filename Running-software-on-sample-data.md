@@ -1,7 +1,7 @@
-## Running the Lasso regression analysis on sample data
+## Running the Hominid pipeline on sample data
 
-To ascertain whether the Python software is working properly, 
-run the programs on a small dataset
+To ascertain whether the software is working properly, 
+run the programs on a small sample dataset
 where the input files are already in the correct format.
 
 1. Download the python programs, test scripts, and sample data from
@@ -9,7 +9,7 @@ where the input files are already in the correct format.
    the "Download ZIP" button at the 
    [hominid website](https://github.com/blekhmanlab/hominid).  
 
-   Unpack the zip file:
+2. Unpack the zip file:
 
    ```
    unzip hominid-master.zip
@@ -19,16 +19,16 @@ where the input files are already in the correct format.
  * The test scripts are in directory `hominid-master/example/scripts`.  
  * The input data files are in directory `hominid-master/example/data`.
 
-2. Set up the Python virtual environment.  Instructions are 
+3. Set up the Python virtual environment.  Instructions are 
    [here](https://github.com/blekhmanlab/hominid/wiki/Set-up-a-virtualenv-on-Linux).
 
-   Start the virtual environment:
+4. Start the virtual environment:
 
    ```
    source ~/miniconda2/bin/activate venv_hominid
    ```
 
-3. Run Lasso regression on the sample data:
+5. Run Hominid on the sample data:
 
    Change directory to the `example/scripts` directory and run `test_hominid.sh`.
 
@@ -44,7 +44,7 @@ where the input files are already in the correct format.
  * Output is written to `hominid-master/example/hominid_example_output.rvcf`.
  * Many lines will be printed to `stderr` so you can watch hominid's progress.
    
-4. Run Lasso regression on the sample data, with permuted sample IDs:
+6. Run Hominid on the sample data, with permuted sample IDs:
 
    ```
    ./test_hominid_permute.sh
@@ -52,7 +52,7 @@ where the input files are already in the correct format.
 
  * Output is written to `hominid-master/example/hominid_example_output_permute.rvcf`.
 
-5. Run stability selection to find associated OTUs/taxa/covariates.
+7. Run stability selection to find associated OTUs/taxa/covariates.
 
    ```
    ./test_stability_selection.sh
@@ -61,7 +61,7 @@ where the input files are already in the correct format.
  * Output is written to 
    `hominid-master/example/stability_selection_example_output.rvcf`.
 
-6. Combine the Lasso regression results with the microbiome abundances:
+8. Combine the Lasso regression results with the microbiome abundances:
 
    ```
    ./test_sort_results.sh

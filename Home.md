@@ -6,7 +6,7 @@ You'll want to read these documents, in order:
 
 (2) [[Set up a virtualenv on Linux]]
 
-(3) [[Lasso Regression Analysis Pipeline]]
+(3) [[Hominid Pipeline]]
 
 (4) [[Running software on sample data]]
 

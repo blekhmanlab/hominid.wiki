@@ -1,8 +1,9 @@
-## Lasso regression analysis pipeline
+## Hominid pipeline
 
-Here are the steps in the Lasso regression analysis pipeline:
+Here are the steps in the Hominid analysis pipeline:
 
-1. Perform Lasso regression, regressing microbial abundances versus host SNP
+1. Run Hominid, which performs
+   Lasso regression, regressing microbial abundances versus host SNP
    alleles.  
    * Software: `hominid.py`, run with `no_permutation`.
    * Input files:
@@ -13,7 +14,7 @@ Here are the steps in the Lasso regression analysis pipeline:
 
 2. Evaluate the significance of *R<sup>2</sup>* and calculate
    p-values via permutation
-   testing: Run the Lasso regression with permuted sample IDs.
+   testing: Run Hominid with permuted sample IDs.
    * Software: `hominid.py`, run with `uniform_permutation` or `group_permutation`.
 
 3. For SNPs with significant correlation with microbial abundances,

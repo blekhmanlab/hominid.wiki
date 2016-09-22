@@ -2,10 +2,11 @@
 
 ### What does hominid.py do?
 
-hominid.py performs Lasso regression, looking for correlations between
-SNP alleles and microbiome abundances.  
+hominid.py performs Lasso regression to identify correlations between
+host genetic variation (SNPs) and microbiome taxonomic abundances.  
 
-Lasso regression in hominid.py is implemented by the scikit-learn library.
+Hominid.py implements 
+Lasso regression using the scikit-learn library.
 The Lasso regularization parameter is tuned by the LARS algorithm
 using default parameters and five-fold cross-validation. We use the
 coefficient of determination, *R<sup>2</sup>*, from the Lasso model as
@@ -23,7 +24,8 @@ suitable for one computer and a
 
 With an input taxon table of 55 samples and 141 taxa/covariates,
 on a Core i5 4690k chip, it took 8.8 cpu seconds
-to run Lasso regression on one SNP (not counting the SNPs that were
+to run Hominid on one SNP on average
+(not counting the SNPs that were
 not analyzed by the hominid.py program because they didn't meet
 the filtering thresholds (see the "Preprocessing input data" section, below).
 
@@ -39,8 +41,8 @@ the filtering thresholds (see the "Preprocessing input data" section, below).
      the taxon table with different numeric data values (e.g., 0 and 1) 
      for male and female subjects.  Otherwise the program will abort.
 
-Note that different runs of hominid.py will give you slightly different
-results because of the reshufflings and permutations.
+Note that different runs of hominid.py will produce slightly different
+output because of the reshufflings and permutations.
 
 ### Preprocessing input data
 
@@ -178,6 +180,6 @@ the covariate as another row to the OTU/taxon table.
 
 For binary categorical covariates like sex, set the data values to 0 and 1.
 
-If you include a continous variable (e.g., age, BMI), be aware
+If you include a continuous variable (e.g., age, BMI), be aware
 that the data values will be transformed in the same way that
-the taxon abundances are (e.g., by arcsin sqrt tranformation).
+the taxon abundances are (e.g., by arcsin sqrt transformation).
