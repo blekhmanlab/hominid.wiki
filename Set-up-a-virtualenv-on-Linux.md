@@ -85,7 +85,7 @@ OpenMPI on Ubuntu 14.04 and 16.04 is tested with Hominid.
    software (`hominid.py`, `stability_selection.py`, or `sort_results.py`):
 
    ```
-   $ source ~/miniconda3/bin/activate venv_hominid
+   $ source activate venv_hominid
    ```
 
 ### Optional: install R 3.2+ and rpy2 ###
