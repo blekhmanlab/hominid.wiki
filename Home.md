@@ -10,6 +10,8 @@ You'll want to read these documents, in order:
 
 (4) [[Running software on sample data]]
 
+(4) [[Running hominid on sample data]]
+
 (5) [[Running hominid on your data]]
 
 (6) [[Running stability selection on your data]]
