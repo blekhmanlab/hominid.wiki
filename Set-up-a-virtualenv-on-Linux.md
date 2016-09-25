@@ -10,8 +10,8 @@ The overall procedure is to download and install a minimal but complete
 Python 3 distribution called miniconda3.  Then use miniconda3 to 
 create a virtual environment with most of the necessary Python packages
 already installed.  The mpi4py package must be built in the virtual
-environment using `pip` rather than `conda` inside the virtual environment.
-Once the virtual environment is in place it can be used to run the Hominid programs.
+environment using `pip` rather than `conda`. Once the virtual environment
+is in place it can be used to run the Hominid programs.
 
 ### A. Install a message passing interface (MPI) ###
 Make sure a MPI implementation is available before installing mpi4py.
