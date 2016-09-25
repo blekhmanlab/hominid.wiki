@@ -8,8 +8,6 @@ You'll want to read these documents, in order:
 
 (3) [[Hominid Pipeline]]
 
-(4) [[Running software on sample data]]
-
 (4) [[Running hominid on sample data]]
 
 (5) [[Running hominid on your data]]
