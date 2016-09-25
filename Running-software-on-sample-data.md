@@ -50,7 +50,7 @@ where the input files are already in the correct format.
  * In `test_hominid.sh`, the option `-n 3` to `mpirun` specifies that 3
    processes will be used. Change this if you want to use a different
    number of processes. Performance will be reduced if more processes are
-   specified than available cores.
+   specified than available cores. A minimum of two processes must be specified.
  * Output is written to `hominid/example/hominid_example_output.rvcf`.
  * Many lines will be printed to `stderr` so you can watch hominid's progress.
    
