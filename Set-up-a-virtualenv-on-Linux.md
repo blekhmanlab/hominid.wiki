@@ -13,7 +13,7 @@ already installed.  The mpi4py package must be built in the virtual
 environment using `pip` rather than `conda`. Once the virtual environment
 is in place it can be used to run the Hominid programs.
 
-### A. Install a message passing interface (MPI) ###
+### A. Install a Message Passing Interface (MPI) implementation ###
 Make sure a MPI implementation is available before installing mpi4py.
 OpenMPI on Ubuntu 14.04 and 16.04 is tested with Hominid.
 
@@ -90,20 +90,10 @@ OpenMPI on Ubuntu 14.04 and 16.04 is tested with Hominid.
 
 ### Optional: install R 3.2+ and rpy2 ###
 
-R and rpy2 are required only to use the plotting script.  A recent version of R (3.2+)
-will be necessary to install rpy2.  A good way to install the latest version of R on
-Ubuntu (and other Debian-based distributions) is to add the CRAN repository to
-/etc/apt/sources.list.  Then the latest release of R can be installed with apt-get.
-The following commands will add the CRAN repository and install R and rpy2.
+R and rpy2 are required only to use the plotting script. The easiest way to set up
+these requirements is to install R with `conda` and rpy2 with `pip` as follows:
 
-The commands can be executed while a Python 3 virtual environment is active.  It is only
-important that the virtual environment be active in the last line.
-
-  ```
-  (venv_hominid)$ sudo sh -c 'echo "deb http://cran.rstudio.com/bin/linux/ubuntu trusty/" >> /etc/apt/sources.list'
-  (venv_hominid)$ gpg --keyserver keyserver.ubuntu.com --recv-key E084DAB9
-  (venv_hominid)$ gpg -a --export E084DAB9 | sudo apt-key add -
-  (venv_hominid)$ sudo apt-get install r-base r-base-dev
-  (venv_hominid)$ sudo pip install rpy2
-  ```
-
+```
+(venv_hominid)$ conda install -c r r-essentials
+(venv_hominid)$ pip install rpy2
+```
