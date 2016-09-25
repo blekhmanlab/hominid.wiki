@@ -65,7 +65,7 @@ where the input files are already in the correct format.
 7. Run stability selection to find associated OTUs/taxa/covariates.
 
    ```
-   ./test_stability_selection.sh
+   (venv_hominid)$ ./test_stability_selection.sh
    ```
 
  * Output is written to 
@@ -74,7 +74,7 @@ where the input files are already in the correct format.
 8. Combine the Lasso regression results with the microbiome abundances:
 
    ```
-   ./test_sort_results.sh
+   (venv_hominid)$ ./test_sort_results.sh
    ```
 
  * Output is written to `hominid/example/sort_results_example_output`.
