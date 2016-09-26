@@ -91,9 +91,8 @@ OpenMPI on Ubuntu 14.04 and 16.04 is tested with Hominid.
 ### Optional: install R 3.2+ and rpy2 ###
 
 R and rpy2 are required only to use the plotting script. The easiest way to set up
-these requirements is to install R with `conda` and rpy2 with `pip` as follows:
+these requirements is to install R and rpy2 with `conda`.
 
 ```
-(venv_hominid)$ conda install -c r r-essentials
-(venv_hominid)$ pip install rpy2
+(venv_hominid)$ conda install -c r r-essentials rpy2
 ```
