@@ -47,8 +47,8 @@ OpenMPI on Ubuntu 14.04 and 16.04 is tested with Hominid.
    $ conda update conda
    ```
 
-3. Create a new virtual environment to run `hominid.py`, 
-   `stability_selection.py`, and `sort_results.py`. The 
+3. Create a new virtual environment to run `hominid`, 
+   `hominid_stability_selection`, and `hominid_sort_results`. The 
    new virtual environment will be installed in the `~/miniconda3/envs`
    directory. Here the the virtual environment is named
    `venv_hominid` but it could be called almost anything.
@@ -88,10 +88,10 @@ OpenMPI on Ubuntu 14.04 and 16.04 is tested with Hominid.
    $ source activate venv_hominid
    ```
 
-### Optional: install R 3.2+ and rpy2 ###
+### Optional: install R and rpy2 ###
 
-R and rpy2 are required only to use the plotting script. The easiest way to set up
-these requirements is to install R and rpy2 with `conda`.
+R and rpy2 are required only to use the plotting script. The easiest way to
+install these is with `conda`.
 
 ```
 (venv_hominid)$ conda install -c r r-essentials rpy2
