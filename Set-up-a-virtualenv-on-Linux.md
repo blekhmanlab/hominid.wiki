@@ -41,7 +41,7 @@ OpenMPI on Ubuntu 14.04 and 16.04 is tested with Hominid.
     Choose `yes`. If you choose `no`, remember that you will need to use
     full pathnames in subsequent steps.
 
-2. Update the conda package manager.
+2. Close your terminal and open a new one so the update to your PATH variable takes effect. In the new terminial update the conda package manager.
 
    ```
    $ conda update conda
