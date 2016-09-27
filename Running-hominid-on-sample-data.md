@@ -1,4 +1,4 @@
-## Running the Hominid pipeline on sample data
+## Running the HOMINID pipeline on sample data
 
 To ascertain whether the software is working properly, 
 run the programs on a small sample dataset

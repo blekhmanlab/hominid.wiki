@@ -1,7 +1,7 @@
 ## Set up a Python 3 virtual environment on a Linux computer using the Anaconda distribution ##
 
 These are instructions on how to set up a Python 3 virtual environment to run 
-Hominid. This is one way to do it; there may be better ways.
+the HOMINID pipeline. This is one way to do it; there may be better ways.
 
 The instructions, below, are for a computer with x86\_64 architecture
 running Ubuntu and were tested on Ubuntu 14.04 LTS and 16.04 LTS. 
@@ -11,11 +11,11 @@ Python 3 distribution called miniconda3.  Then use miniconda3 to
 create a virtual environment with most of the necessary Python packages
 already installed.  The mpi4py package must be built in the virtual
 environment using `pip` rather than `conda`. Once the virtual environment
-is in place it can be used to run the Hominid programs.
+is in place it can be used to run the HOMINID programs.
 
 ### A. Install a Message Passing Interface (MPI) implementation ###
 Make sure a MPI implementation is available before installing mpi4py.
-OpenMPI on Ubuntu 14.04 and 16.04 is tested with Hominid.
+OpenMPI on Ubuntu 14.04 and 16.04 is tested with the HOMINID software.
 
   ```
   $ sudo apt-get update

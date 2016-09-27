@@ -1,6 +1,6 @@
-## hominid pipeline
+## HOMINID pipeline
 
-Here are the steps in the hominid analysis pipeline:
+Here are the steps in the HOMINID analysis pipeline:
 
 1. Run hominid, which performs
    Lasso regression, regressing microbial abundances versus host SNP

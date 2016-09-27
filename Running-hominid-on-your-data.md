@@ -24,7 +24,7 @@ suitable for one computer and a
 
 With an input taxon table of 55 samples and 141 taxa/covariates,
 on a Core i5 4690k chip, it took 8.8 cpu seconds
-to run Hominid on one SNP on average
+to run hominid on one SNP on average
 (not counting the SNPs that were
 not analyzed by the `hominid` program because they didn't meet
 the filtering thresholds (see the "Preprocessing input data" section, below).

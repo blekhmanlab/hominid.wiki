@@ -1,4 +1,4 @@
-Welcome to the hominid wiki!
+Welcome to the HOMINID wiki!
 
 You'll want to read these documents, in order:
 
@@ -6,7 +6,7 @@ You'll want to read these documents, in order:
 
 (2) [[Set up a virtualenv on Linux]]
 
-(3) [[Hominid Pipeline]]
+(3) [[HOMINID Pipeline]]
 
 (4) [[Running hominid on sample data]]
 
