@@ -1,6 +1,6 @@
 # Installation
 
-It is recommended that hominid be installed in a virtual environment as described here.
+It is recommended that hominid be installed in a virtual environment as described in [Setting up the Python virtual environment](https://github.com/blekhmanlab/hominid/wiki/Set-up-a-virtualenv-on-Linux).
 
 hominid can be installed in one step using `pip`:
 
