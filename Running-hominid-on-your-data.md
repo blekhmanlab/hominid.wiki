@@ -51,7 +51,7 @@ output because of the reshufflings and permutations.
 `hominid` *does* filter the input SNPs and omits SNPs having:
  * a total sample count less than 50
  * total sample count per genotype less than or equal to 5
- * minor allele frequency is less than the value set by --maf-lower-cutoff option [default 0.2]
+ * minor allele frequency less than the value set by --maf-lower-cutoff argument [default 0.2]
 
 ### Input file formats
 
