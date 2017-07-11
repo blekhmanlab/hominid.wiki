@@ -33,7 +33,7 @@ the filtering thresholds (see the "Preprocessing input data" section, below).
 
  * Without permutation, `hominid` performs Lasso regression on your data.
  * With permutation, `hominid` permutes the sample labels.  Run with
-   permutation when you want to do permutation testing to calculate p-values.
+   permutation when you want to do permutation testing to calculate q-values.
    - "uniform_permutation" permutes all sample labels
    - "group_permutation" permutes sample labels from male subjects separately 
      from female subjects (not mixing male and female subjects).  
@@ -51,7 +51,7 @@ output because of the reshufflings and permutations.
 `hominid` *does* filter the input SNPs and omits SNPs having:
  * a total sample count less than 50
  * total sample count per genotype less than or equal to 5
- * minor allele frequency is less than 0.2
+ * minor allele frequency is less than the value set by --maf-lower-cutoff option [default 0.2]
 
 ### Input file formats
 

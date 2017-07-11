@@ -13,7 +13,7 @@ Here are the steps in the HOMINID analysis pipeline:
      *R<sup>2</sup>*.
 
 2. Evaluate the significance of *R<sup>2</sup>* and calculate
-   p-values via permutation
+   q-values via permutation
    testing: Run hominid with permuted sample IDs.
    * Software: `hominid`, run with `uniform_permutation` or `group_permutation`.
 
