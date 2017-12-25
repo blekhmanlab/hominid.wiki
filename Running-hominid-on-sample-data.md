@@ -23,7 +23,7 @@ where the input files are already in the correct format.
 
    ```
    (hom)$ cd hominid
-   (hom)$ pip install .
+   (hom)$ pip install -r requirements.txt
    ```
    Once the hominid package is installed the scripts can be executed from any directory by name:
 
