@@ -63,7 +63,7 @@ OpenMPI on Ubuntu 14.04 and 16.04 is tested with the HOMINID software.
    will be prepended to the command prompt.
 
    ```
-   $ source activate venv_hominid
+   $ source activate hom
    (hom)$ conda update pip numpy pandas scipy
    ```
 
