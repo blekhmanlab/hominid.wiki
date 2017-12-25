@@ -16,22 +16,22 @@ where the input files are already in the correct format.
 3. Activate the virtual environment.
 
    ```
-   $ source activate venv_hominid
+   $ source activate hom
    ``` 
 
 4. Change to the `hominid` directory created during the git clone process and install the hominid package:
 
    ```
-   (venv_hominid)$ cd hominid
-   (venv_hominid)$ pip install .
+   (hom)$ cd hominid
+   (hom)$ pip install .
    ```
    Once the hominid package is installed the scripts can be executed from any directory by name:
 
    ```
-   (venv_hominid)$ hominid
-   (venv_hominid)$ hominid_stability_selection
-   (venv_hominid)$ hominid_sort_results
-   (venv_hominid)$ hominid_box_bar_plot
+   (hom)$ hominid
+   (hom)$ hominid_stability_selection
+   (hom)$ hominid_sort_results
+   (hom)$ hominid_box_bar_plot
    ```
 
  * The Python programs are in directory `hominid/hominid`.
@@ -43,8 +43,8 @@ where the input files are already in the correct format.
    Change directory to the `example/scripts` directory and run `test_hominid.sh`.
 
    ```
-   (venv_hominid)$ cd example/scripts
-   (venv_hominid)$ ./test_hominid.sh
+   (hom)$ cd example/scripts
+   (hom)$ ./test_hominid.sh
    ```
 
  * In `test_hominid.sh`, the option `-n 3` to `mpirun` specifies that 3
@@ -57,7 +57,7 @@ where the input files are already in the correct format.
 6. Run hominid on the sample data, with permuted sample IDs:
 
    ```
-   (venv_hominid)$ ./test_hominid_permute.sh
+   (hom)$ ./test_hominid_permute.sh
    ```
 
  * Output is written to `hominid/example/hominid_example_output_permute.rvcf`.
@@ -65,7 +65,7 @@ where the input files are already in the correct format.
 7. Run stability selection to find associated OTUs/taxa/covariates.
 
    ```
-   (venv_hominid)$ ./test_stability_selection.sh
+   (hom)$ ./test_stability_selection.sh
    ```
 
  * Output is written to 
@@ -74,7 +74,7 @@ where the input files are already in the correct format.
 8. Combine the Lasso regression results with the microbiome abundances:
 
    ```
-   (venv_hominid)$ ./test_sort_results.sh
+   (hom)$ ./test_sort_results.sh
    ```
 
  * Output is written to `hominid/example/sort_results_example_output`.
