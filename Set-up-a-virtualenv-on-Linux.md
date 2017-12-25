@@ -51,41 +51,41 @@ OpenMPI on Ubuntu 14.04 and 16.04 is tested with the HOMINID software.
    `hominid_stability_selection`, and `hominid_sort_results`. The 
    new virtual environment will be installed in the `~/miniconda3/envs`
    directory. Here the the virtual environment is named
-   `venv_hominid` but it could be called almost anything.
+   `hom` but it could be called almost anything.
 
    ```
-   $ conda create -n venv_hominid anaconda
+   $ conda create -n hom anaconda
    ```
 
 4. Activate the virtual environment and update pip, numpy, pandas and 
    scipy. You can activate the virtual environment with `source activate 
-   venv_hominid`. Once the virtual environment is activated `(venv_hominid)`
+   hom`. Once the virtual environment is activated `(hom)`
    will be prepended to the command prompt.
 
    ```
    $ source activate venv_hominid
-   (venv_hominid)$ conda update pip numpy pandas scipy
+   (hom)$ conda update pip numpy pandas scipy
    ```
 
 5. Install mpi4py and scikits.bootstrap. These packages are not available 
    through `conda`, so use `pip`.
 
    ```
-   (venv_hominid)$ pip install mpi4py scikits.bootstrap
+   (hom)$ pip install mpi4py scikits.bootstrap
    ```
 
 6. Deactivate the virtual environment. Not strictly necessary unless 
    you want to use a different Python distribution in this terminal session.
 
    ```
-   (venv_hominid)$ source deactivate
+   (hom)$ source deactivate
    ```
 
 7. Activate the virtual environment before running any of the Lasso 
    software (`hominid.py`, `stability_selection.py`, or `sort_results.py`):
 
    ```
-   $ source activate venv_hominid
+   $ source activate hom
    ```
 
 ### Optional: install R and rpy2 ###
@@ -94,5 +94,5 @@ R and rpy2 are required only to use the plotting script. The easiest way to
 install these is with `conda`.
 
 ```
-(venv_hominid)$ conda install -c r r-essentials rpy2
+(hom)$ conda install r-essentials
 ```
